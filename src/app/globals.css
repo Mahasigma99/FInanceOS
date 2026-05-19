@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ------------------------------------------------------------------ */
+/* Dark mode variant: opt-in via .dark class on <html>.               */
+/* This lets next-themes drive the theme deterministically.           */
+/* ------------------------------------------------------------------ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================================================== */
+/* DESIGN TOKENS — light theme baseline.                              */
+/* These are CSS custom properties consumed by @theme below so they   */
+/* drive Tailwind utilities AND can be referenced raw via var(--…).   */
+/* ================================================================== */
+:root {
+  /* Surfaces */
+  --background: oklch(0.99 0.003 260);
+  --foreground: oklch(0.18 0.012 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.012 260);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.012 260);
+
+  /* Brand */
+  --primary: oklch(0.62 0.16 145);
+  --primary-foreground: oklch(0.99 0.005 145);
+
+  --secondary: oklch(0.96 0.005 260);
+  --secondary-foreground: oklch(0.22 0.012 260);
+
+  --muted: oklch(0.965 0.005 260);
+  --muted-foreground: oklch(0.50 0.012 260);
+
+  --accent: oklch(0.96 0.005 260);
+  --accent-foreground: oklch(0.22 0.012 260);
+
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.66 0.16 150);
+  --warning: oklch(0.78 0.16 80);
+  --info: oklch(0.66 0.14 240);
+
+  /* Lines & focus */
+  --border: oklch(0.90 0.005 260);
+  --input: oklch(0.92 0.005 260);
+  --ring: oklch(0.62 0.16 145);
+
+  /* Charts */
+  --chart-1: oklch(0.62 0.16 145);
+  --chart-2: oklch(0.66 0.18 240);
+  --chart-3: oklch(0.78 0.18 80);
+  --chart-4: oklch(0.62 0.20 300);
+  --chart-5: oklch(0.66 0.22 25);
+
+  /* Sidebar surface (subtly distinct from main background) */
+  --sidebar: oklch(0.98 0.004 260);
+  --sidebar-foreground: oklch(0.22 0.012 260);
+  --sidebar-border: oklch(0.90 0.005 260);
+  --sidebar-accent: oklch(0.94 0.005 260);
+  --sidebar-accent-foreground: oklch(0.22 0.012 260);
+  --sidebar-ring: oklch(0.62 0.16 145);
+
+  /* Radii — premium SaaS uses generous rounding */
+  --radius: 0.75rem;
+}
+
+/* ================================================================== */
+/* DARK THEME — the default look of the product.                      */
+/* Cool-black backgrounds, vivid emerald accent, soft borders.        */
+/* ================================================================== */
+.dark {
+  --background: oklch(0.145 0.012 260);
+  --foreground: oklch(0.98 0.005 260);
+
+  --card: oklch(0.18 0.014 260);
+  --card-foreground: oklch(0.98 0.005 260);
+
+  --popover: oklch(0.185 0.014 260);
+  --popover-foreground: oklch(0.98 0.005 260);
+
+  --primary: oklch(0.78 0.17 145);
+  --primary-foreground: oklch(0.18 0.05 145);
+
+  --secondary: oklch(0.235 0.013 260);
+  --secondary-foreground: oklch(0.98 0.005 260);
+
+  --muted: oklch(0.22 0.013 260);
+  --muted-foreground: oklch(0.66 0.012 260);
+
+  --accent: oklch(0.245 0.013 260);
+  --accent-foreground: oklch(0.98 0.005 260);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 260);
+
+  --success: oklch(0.78 0.17 150);
+  --warning: oklch(0.82 0.16 80);
+  --info: oklch(0.72 0.14 240);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.17 145);
+
+  --chart-1: oklch(0.78 0.17 145);
+  --chart-2: oklch(0.72 0.16 240);
+  --chart-3: oklch(0.82 0.16 80);
+  --chart-4: oklch(0.70 0.20 300);
+  --chart-5: oklch(0.72 0.22 25);
+
+  --sidebar: oklch(0.165 0.013 260);
+  --sidebar-foreground: oklch(0.92 0.006 260);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-accent: oklch(0.235 0.013 260);
+  --sidebar-accent-foreground: oklch(0.98 0.005 260);
+  --sidebar-ring: oklch(0.78 0.17 145);
+}
+
+/* ================================================================== */
+/* TAILWIND THEME — exposes CSS vars as utilities.                    */
+/* Anything declared here becomes `bg-*`, `text-*`, `border-*` etc.   */
+/* ================================================================== */
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, "Roboto Mono",
+    Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: calc(var(--radius) - 6px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+
+  /* Premium shadows (light) — soft layered elevation */
+  --shadow-soft:
+    0 1px 2px 0 oklch(0 0 0 / 4%),
+    0 4px 12px -2px oklch(0 0 0 / 6%);
+  --shadow-elevated:
+    0 1px 2px 0 oklch(0 0 0 / 5%),
+    0 8px 24px -6px oklch(0 0 0 / 8%);
+  --shadow-glow:
+    0 0 0 1px oklch(0.78 0.17 145 / 18%),
+    0 8px 32px -8px oklch(0.78 0.17 145 / 30%);
+
+  /* Custom keyframes — bound to the `animate-*` utility namespace */
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-pulse-glow: pulse-glow 2.4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* ================================================================== */
+/* BASE LAYER                                                          */
+/* ================================================================== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Selection */
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    color: var(--foreground);
+  }
+
+  /* Focus rings */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Premium scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--foreground) 12%, transparent);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--foreground) 22%, transparent);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ================================================================== */
+/* UTILITY LAYER — premium one-shot patterns.                          */
+/* ================================================================== */
+@layer utilities {
+  /* Subtle grid background for empty / hero areas */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Semi-glassmorphism panel — used by floating bars, tooltips, sidebars */
+  .glass {
+    background: color-mix(in oklab, var(--card) 70%, transparent);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid var(--border);
+  }
+
+  .glass-strong {
+    background: color-mix(in oklab, var(--card) 88%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border);
+  }
+
+  /* Brand gradient text */
+  .text-gradient-brand {
+    background: linear-gradient(
+      135deg,
+      var(--primary) 0%,
+      color-mix(in oklab, var(--primary) 50%, var(--foreground)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Numeric tabular figures — for finance values */
+  .font-numeric {
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Hide scrollbar but keep scrolling */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
